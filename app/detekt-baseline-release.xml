@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>AbstractClassCanBeInterface:AuctionDataModule.kt:AuctionDataModule$AuctionDataModule</ID>
+    <ID>AbstractClassCanBeInterface:CoreModule.kt:CoreModule$CoreModule</ID>
+    <ID>AbstractClassCanBeInterface:FindDataModule.kt:FindDataModule$FindDataModule</ID>
+    <ID>AbstractClassCanBeInterface:LoginDataModule.kt:LoginDataModule$LoginDataModule</ID>
+    <ID>AbstractClassCanBeInterface:ProfileDataModule.kt:ProfileDataModule$ProfileDataModule</ID>
+    <ID>AbstractClassCanBeInterface:TrackDataModule.kt:TrackDataModule$TrackDataModule</ID>
+    <ID>CompositionLocalAllowlist:AppSnackbar.kt:val LocalSnackbarHostState = staticCompositionLocalOf { SnackbarHostState() }</ID>
+    <ID>CyclomaticComplexMethod:AuctionStats.kt:@Composable fun AuctionStats</ID>
+    <ID>CyclomaticComplexMethod:BidSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BidSheet</ID>
+    <ID>CyclomaticComplexMethod:VehicleQuery.kt:VehicleQuery$fun matches: Boolean</ID>
+    <ID>ImplicitDefaultLocale:VehicleFormatting.kt:"%02d".format(minutes)</ID>
+    <ID>ImplicitDefaultLocale:VehicleFormatting.kt:"%d:%02d".format(total / 60, total % 60)</ID>
+    <ID>InjectDispatcher:CoreModule.kt:CoreModule.Companion$Default</ID>
+    <ID>LongParameterList:Auction.kt:Auction</ID>
+    <ID>LongParameterList:DetailViewModel.kt:DetailViewModel</ID>
+    <ID>LongParameterList:FindViewModel.kt:FindViewModel</ID>
+    <ID>MagicNumber:LoginScreen.kt:110</ID>
+    <ID>MagicNumber:LoginScreen.kt:18</ID>
+    <ID>MagicNumber:LoginScreen.kt:240</ID>
+    <ID>MagicNumber:LoginScreen.kt:285f</ID>
+    <ID>MagicNumber:LoginScreen.kt:3</ID>
+    <ID>MagicNumber:LoginScreen.kt:345f</ID>
+    <ID>MagicNumber:Money.kt:BidIncrement$100</ID>
+    <ID>MagicNumber:Money.kt:BidIncrement$10_000</ID>
+    <ID>MagicNumber:Money.kt:BidIncrement$250</ID>
+    <ID>MagicNumber:Money.kt:BidIncrement$30_000</ID>
+    <ID>MagicNumber:Money.kt:BidIncrement$500</ID>
+    <ID>MagicNumber:PreviewVehicles.kt:PreviewVehicles$4.0</ID>
+    <ID>MagicNumber:RivalBidder.kt:RandomRivalBidder$100</ID>
+    <ID>MagicNumber:SeedSchedule.kt:0.10</ID>
+    <ID>MagicNumber:SeedSchedule.kt:0.25</ID>
+    <ID>MagicNumber:SeedSchedule.kt:0.35</ID>
+    <ID>MagicNumber:SeedSchedule.kt:0.55</ID>
+    <ID>MagicNumber:SeedSchedule.kt:0.70</ID>
+    <ID>MagicNumber:SeedSchedule.kt:23</ID>
+    <ID>MagicNumber:SeedSchedule.kt:24</ID>
+    <ID>MagicNumber:SeedSchedule.kt:30</ID>
+    <ID>MagicNumber:SeedSchedule.kt:48</ID>
+    <ID>MagicNumber:SeedSchedule.kt:60</ID>
+    <ID>MagicNumber:VehicleFormatting.kt:60</ID>
+    <ID>MagicNumber:VehicleValues.kt:ConditionGrade$5.0</ID>
+    <ID>MagicNumber:VehicleValues.kt:Vin$17</ID>
+    <ID>MatchingDeclarationName:SegmentedTabs.kt:SegmentedTab&lt;T&gt;</ID>
+    <ID>MatchingDeclarationName:SortMenu.kt:SortMenuOption&lt;T&gt;</ID>
+    <ID>MatchingDeclarationName:TireTrackIcon.kt:TireTrackGlyph</ID>
+    <ID>MissingReadOnlyComposable:FindScreen.kt:@Composable private fun chipTextStyle</ID>
+    <ID>MissingReadOnlyComposable:TimeUrgency.kt:@Composable fun TimeUrgency.textColor: Color</ID>
+    <ID>ParameterNaming:FindScreen.kt:onSortSelected: (VehicleSort) -&gt; Unit</ID>
+    <ID>PropertyName:App.kt:ParallaxFraction</ID>
+    <ID>PropertyName:App.kt:SlideMillis</ID>
+    <ID>PropertyName:App.kt:TabFadeMillis</ID>
+    <ID>PropertyName:CollapseOnScroll.kt:NewListTimeout</ID>
+    <ID>PropertyName:ProfileScreen.kt:MaxPurchases</ID>
+    <ID>TooGenericExceptionCaught:RoomVehicleRepository.kt:RoomVehicleRepository$e: Exception</ID>
+    <ID>TooManyFunctions:FindViewModel.kt:FindViewModel : ViewModelFilterActions</ID>
+    <ID>TooManyFunctions:PreviewVehicles.kt:PreviewFilterActions : FilterActions</ID>
+    <ID>UnnecessaryLaunchedEffect:FilterControls.kt:LaunchedEffect</ID>
+    <ID>UnusedImport:BuyNow.kt:import com.openlane.theblock.core.domain.Money</ID>
+    <ID>UnusedImport:TrackScreen.kt:import androidx.compose.material3.MaterialTheme.typography</ID>
+    <ID>UnusedImport:TrackScreen.kt:import androidx.compose.material3.Text</ID>
+    <ID>UnusedImport:VehicleFormatting.kt:import com.openlane.theblock.core.presentation.SecondsCountdown</ID>
+    <ID>UnusedPrivateProperty:FindViewModel.kt:FindViewModel$val</ID>
+    <ID>ViewModelForwarding:FindScreen.kt:AllFiltersDialog( query = query, options = options, resultCount = vehicles?.size, actions = viewModel, onOpenMakeModel = { openSheet = FilterGroup.MakeModel }, onDismiss = { showAllFilters = false }, )</ID>
+    <ID>ViewModelForwarding:FindScreen.kt:FilterSheet( group = group, query = query, options = options, resultCount = vehicles?.size, actions = viewModel, onDismiss = { openSheet = null }, )</ID>
+  </CurrentIssues>
+</SmellBaseline>

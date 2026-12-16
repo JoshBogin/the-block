@@ -1,0 +1,70 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9]*'
+
+complexity:
+  LongParameterList:
+    allowedFunctionParameters: 7
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignorePrivate: true
+    allowedFunctionsPerInterface: 12
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Composable']
+    ignoreEnums: true
+  MaxLineLength:
+    active: false
+  NewLineAtEndOfFile:
+    active: false
+  ReturnCount:
+    excludeGuardClauses: true
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']
+
+ktlint:
+  code_style: android_studio
+  MaximumLineLength:
+    maxLineLength: 140
+  ArgumentListWrapping:
+    maxLineLength: 140
+  BinaryExpressionWrapping:
+    maxLineLength: 140
+  ClassSignature:
+    active: false
+  FunctionExpressionBody:
+    maxLineLength: 140
+  FunctionLiteral:
+    maxLineLength: 140
+  FunctionSignature:
+    active: false
+  ParameterListWrapping:
+    maxLineLength: 140
+  ParameterWrapping:
+    maxLineLength: 140
+  PropertyWrapping:
+    maxLineLength: 140
+  Wrapping:
+    maxLineLength: 140
+  TrailingCommaOnCallSite:
+    useTrailingCommaOnCallSite: true
+  TrailingCommaOnDeclarationSite:
+    useTrailingCommaOnDeclarationSite: true
+  FunctionNaming:
+    ignoreWhenAnnotatedWith: ['Composable']
+  BlankLineBetweenWhenConditions:
+    active: false
+
+Compose:
+  CompositionLocalAllowlist:
+    allowedCompositionLocals: LocalExtendedColors
+  UnstableCollections:
+    active: false

@@ -8,15 +8,24 @@ Delete what you don't need, add what you want.
 
 ---
 
-# [Your Project Name]
+# The Block - Android
 
 ## How to Run
 
 Step-by-step instructions to get the project running locally.
 
+1. **Clone the repository** and open the project in **Android Studio** (Hedgehog or newer recommended).
+2. Ensure you have **JDK 11** or higher configured.
+3. **Sync project with Gradle files** to resolve and download dependencies.
+4. Run the app on an Android Emulator or connected physical device (API level 24 or higher):
+   - **Via Android Studio:** Click the **Run** (`▶`) button.
+   - **Via Command Line:**
+     ```bash
+     ./gradlew :app:installDebug
+     ```
 ## Time Spent
 
-Roughly how much time you spent and how you approached the time box.
+
 
 ## Assumptions and Scope
 

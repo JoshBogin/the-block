@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>FinalNewline:ExampleInstrumentedTest.kt:ExampleInstrumentedTest$}</ID>
+    <ID>ImportOrdering:ExampleInstrumentedTest.kt:import</ID>
+    <ID>NoWildcardImports:ExampleInstrumentedTest.kt:import</ID>
+    <ID>WildcardImport:ExampleInstrumentedTest.kt:import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

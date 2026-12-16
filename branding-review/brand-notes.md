@@ -7,8 +7,8 @@ Pulled from www.openlane.com on 2026-12-11.
 | Primary navy | #0A1B5F | Logo wordmark, headings, nav |
 | Accent blue | #0061FF | Logo arc, buttons, links |
 | Text dark | #212529 | Body text |
-| Neutral grey | #707070 | Secondary text |
-| Light grey | #EFEFEF | Surfaces, dividers |
+| Neutral gray | #707070 | Secondary text |
+| Light gray | #EFEFEF | Surfaces, dividers |
 | White | #FFFFFF | Backgrounds |
 
 Fonts seen on the site: Poppins (headings and UI) and Schibsted Grotesk.
