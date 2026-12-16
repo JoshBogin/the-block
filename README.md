@@ -85,13 +85,13 @@ A native Android app for the buyer side of the auction, with four tabs (Find, Bi
 
 | Feature | What it does | Screenshot |
 |---|---|---|
-| Sign in | Branded login. Any non-blank username and password works, and the session persists until you sign out. | <img src="docs/images/login.png" alt="Sign in" width="60" /> |
-| Find | Search, filter chips with sheets (price, year, mileage, make and model, body type and more), sort, a header that collapses on scroll, and a track toggle on each card. | <img src="docs/images/find.png" alt="Find" width="60" /> |
-| Vehicle detail | Photos, specs, condition report, auction stats, a standing banner (Winning, Outbid, Won, Lost, Not sold), Place bid, Buy now and Track. | <img src="docs/images/detail.png" alt="Vehicle detail" width="60" /> |
+| Sign in | Branded login. Any non-blank username and password works, and the session persists until you sign out. | <img src="docs/images/login.png" alt="Sign in" width="120" /> |
+| Find | Search, filter chips with sheets (price, year, mileage, make and model, body type and more), sort, a header that collapses on scroll, and a track toggle on each card. | <img src="docs/images/find.png" alt="Find" width="120" /> |
+| Vehicle detail | Photos, specs, condition report, auction stats, a standing banner (Winning, Outbid, Won, Lost, Not sold), Place bid, Buy now and Track. | <img src="docs/images/detail.png" alt="Vehicle detail" width="120" /> |
 | Bidding | Tiered increments, a hidden reserve, a simulated rival bidder, late-bid extensions, a seconds countdown under 5 minutes and urgency colors. | |
-| Bid | Your bids in Active and Ended tabs, with status chips and sort. | <img src="docs/images/bid.png" alt="Bid" width="60" /> |
-| Track | Tracked cars in Available and Sold tabs, with search and sort. | <img src="docs/images/track.png" alt="Track" width="60" /> |
-| You | Stats, recent purchases, a System/Light/Dark theme setting and Sign out. | <img src="docs/images/you.png" alt="You" width="60" /> |
+| Bid | Your bids in Active and Ended tabs, with status chips and sort. | <img src="docs/images/bid.png" alt="Bid" width="120" /> |
+| Track | Tracked cars in Available and Sold tabs, with search and sort. | <img src="docs/images/track.png" alt="Track" width="120" /> |
+| You | Stats, recent purchases, a System/Light/Dark theme setting and Sign out. | <img src="docs/images/you.png" alt="You" width="120" /> |
 | App shell | Splash screen, app icon, transitions, dark mode, and adaptive navigation (bottom bar on phones, rail on large screens). | |
 
 **Approach.** I started with a PRD and a domain model, then wrote a test plan before the logic. I set up the project structure and domain layer first, then used Claude Code agents to build the screens against it, reviewing each change.
