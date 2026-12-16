@@ -1,4 +1,4 @@
-package com.openlane.theblock.app.find.domain
+package com.openlane.theblock.app.detail.domain
 
 import app.cash.turbine.test
 import com.openlane.theblock.builders.VehicleA

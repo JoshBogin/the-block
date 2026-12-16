@@ -2,6 +2,7 @@ package com.openlane.theblock.app.bids.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,14 +16,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -33,7 +36,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlane.theblock.R
@@ -46,6 +48,7 @@ import com.openlane.theblock.core.presentation.SegmentedTabs
 import com.openlane.theblock.core.presentation.SortMenu
 import com.openlane.theblock.core.presentation.SortMenuOption
 import com.openlane.theblock.core.presentation.TopBar
+import com.openlane.theblock.ui.theme.CompactLabelStyle
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Instant
 
@@ -177,10 +180,16 @@ private fun BidsHeader(
                     .padding(start = 16.dp, end = 8.dp),
             ) {
                 if (showFilters) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .horizontalScroll(rememberScrollState())
+                            .selectableGroup(),
+                    ) {
                         filterChips(tab, stats).forEach { (value, label, count) ->
                             StatusChip(
-                                label = "$label $count",
+                                label = stringResource(R.string.label_with_count, label, count),
                                 selected = value == filter,
                                 onClick = { onFilterSelect(value) },
                             )
@@ -225,6 +234,7 @@ private fun StatusChip(label: String, selected: Boolean, onClick: () -> Unit, mo
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
+            .minimumInteractiveComponentSize()
             .height(30.dp)
             .clip(RoundedCornerShape(15.dp))
             .then(
@@ -234,15 +244,12 @@ private fun StatusChip(label: String, selected: Boolean, onClick: () -> Unit, mo
                     Modifier.border(1.dp, colorScheme.outline, RoundedCornerShape(15.dp))
                 },
             )
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = 10.dp),
     ) {
         Text(
             text = label,
-            style = typography.labelLarge.copy(
-                fontSize = 13.sp,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            ),
+            style = CompactLabelStyle.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
             color = if (selected) colorScheme.secondary else colorScheme.onSurface,
         )
     }

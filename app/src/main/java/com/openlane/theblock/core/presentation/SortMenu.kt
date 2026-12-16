@@ -32,9 +32,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
 import com.openlane.theblock.ui.theme.LocalExtendedColors
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 data class SortMenuOption<T>(
     val value: T,
@@ -49,12 +51,14 @@ fun <T> SortMenu(
     selected: T,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val selectedLabel = (options.firstOrNull { it.value == selected } ?: options.first()).shortLabel
     Box(modifier = modifier) {
         TextButton(
             onClick = { expanded = true },
+            enabled = enabled,
             colors = ButtonDefaults.textButtonColors(contentColor = LocalExtendedColors.current.link),
         ) {
             Icon(painterResource(R.drawable.ic_sort), contentDescription = null, modifier = Modifier.size(18.dp))
@@ -95,5 +99,20 @@ fun <T> SortMenu(
                 )
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SortMenuPreview() {
+    TheBlockAppTheme {
+        SortMenu(
+            options = listOf(
+                SortMenuOption(0, R.string.sort_ending_soonest, R.drawable.ic_timer),
+                SortMenuOption(1, R.string.sort_price_low, R.drawable.ic_trending_up),
+            ),
+            selected = 0,
+            onSelect = {},
+        )
     }
 }

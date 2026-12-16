@@ -1,7 +1,8 @@
-package com.openlane.theblock.app.find.presentation.components
+package com.openlane.theblock.core.presentation
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -10,8 +11,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 enum class TireTrackGlyph { Plus, Check }
 
@@ -54,8 +56,10 @@ fun TireTrackIcon(
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun TireTrackIconPreview() {
-    TireTrackIcon(TireTrackGlyph.Check, color = Color.White, gapColor = Color(0xFF0061FF))
+    TheBlockAppTheme {
+        TireTrackIcon(TireTrackGlyph.Check, color = colorScheme.onTertiary, gapColor = colorScheme.tertiary)
+    }
 }

@@ -124,4 +124,25 @@ class ProfileViewModelTest {
         bids = bids.map { (bidder, amount) -> aBid(bidder = bidder, amount = Money(amount), placedAt = endsAt - Duration.ofMinutes(5)) },
         boughtNow = boughtNow,
     )
+
+    @Test
+    fun `a failed theme save shows a message until it is handled`() = runTest {
+        settings.failWrites = true
+
+        viewModel.onThemeSelect(ThemeMode.Dark)
+
+        assertEquals(ProfileMessage.ThemeNotSaved, viewModel.message.value)
+        viewModel.onMessageShown()
+        assertNull(viewModel.message.value)
+    }
+
+    @Test
+    fun `a failed sign out keeps the buyer and shows a message`() = runTest {
+        session.failWrites = true
+
+        viewModel.onSignOut()
+
+        assertEquals(ProfileMessage.SignOutFailed, viewModel.message.value)
+        assertEquals(buyer, session.current())
+    }
 }

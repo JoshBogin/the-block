@@ -39,3 +39,7 @@ val Typography = Typography(
     labelMedium = schibsted(FontWeight.Medium, 14, 20),
     labelSmall = schibsted(FontWeight.Medium, 12, 16),
 )
+
+val DetailTitleStyle = poppins(FontWeight.SemiBold, 26, 32)
+val CompactLabelStyle = poppins(FontWeight.SemiBold, 13, 24)
+val CardTitleStyle = schibsted(FontWeight.Normal, 15, 24)

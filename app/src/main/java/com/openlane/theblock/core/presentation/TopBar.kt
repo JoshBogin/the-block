@@ -27,10 +27,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
 import com.openlane.theblock.ui.theme.LocalExtendedColors
 import com.openlane.theblock.ui.theme.OpenlaneBlue
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import kotlinx.coroutines.launch
 
 @Composable
@@ -111,5 +113,13 @@ private fun NotificationButton(unreadCount: Int, onClick: () -> Unit, modifier: 
                 Text(if (unreadCount > 99) "99+" else unreadCount.toString())
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun TopBarPreview() {
+    TheBlockAppTheme {
+        TopBar(title = stringResource(R.string.find_title))
     }
 }

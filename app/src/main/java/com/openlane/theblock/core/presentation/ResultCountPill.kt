@@ -9,16 +9,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.openlane.theblock.R
+import com.openlane.theblock.ui.theme.CompactLabelStyle
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 @Composable
 fun ResultCountPill(text: String, modifier: Modifier = Modifier) {
@@ -31,6 +32,14 @@ fun ResultCountPill(text: String, modifier: Modifier = Modifier) {
             .padding(horizontal = 10.dp),
     ) {
         Icon(painterResource(R.drawable.ic_car), contentDescription = null, tint = colorScheme.secondary, modifier = Modifier.size(15.dp))
-        Text(text, style = typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold), color = colorScheme.secondary)
+        Text(text, style = CompactLabelStyle, color = colorScheme.secondary)
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ResultCountPillPreview() {
+    TheBlockAppTheme {
+        ResultCountPill(text = stringResource(R.string.label_with_count, stringResource(R.string.nav_find), 24))
     }
 }

@@ -12,11 +12,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.app.find.domain.Vehicle
-import com.openlane.theblock.app.find.presentation.label
 import com.openlane.theblock.core.presentation.formatKm
+import com.openlane.theblock.core.presentation.label
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 @Composable
 fun SpecsCard(vehicle: Vehicle, modifier: Modifier = Modifier) {
@@ -49,5 +52,13 @@ private fun Spec(label: String, value: String, modifier: Modifier = Modifier) {
     ) {
         Text(label, style = typography.labelSmall, color = colorScheme.onSurfaceVariant)
         Text(value, style = typography.bodyLarge, color = colorScheme.onSurface)
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SpecsCardPreview() {
+    TheBlockAppTheme {
+        SpecsCard(vehicle = PreviewDetail.live.vehicle)
     }
 }

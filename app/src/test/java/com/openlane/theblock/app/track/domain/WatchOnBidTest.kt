@@ -4,16 +4,20 @@ import com.openlane.theblock.builders.T0
 import com.openlane.theblock.builders.TheBuyer
 import com.openlane.theblock.builders.VehicleA
 import com.openlane.theblock.builders.aBid
+import com.openlane.theblock.builders.aVehicle
 import com.openlane.theblock.builders.anAuction
 import com.openlane.theblock.core.domain.BuyerId
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.domain.auction.AdvanceAuctions
+import com.openlane.theblock.core.domain.auction.AuctionStatus
 import com.openlane.theblock.core.domain.auction.BidPlaced
 import com.openlane.theblock.fakes.FakeAuctionRepository
 import com.openlane.theblock.fakes.FakeClock
 import com.openlane.theblock.fakes.FakeDomainEventBus
+import com.openlane.theblock.fakes.FakeVehicleRepository
 import com.openlane.theblock.fakes.FakeWatchlistRepository
 import java.time.Duration
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -50,12 +54,14 @@ class WatchOnBidTest {
     @Test
     fun `WATCH-10 ended lot stays watched`() = runTest {
         watchlists.save(Watchlist(TheBuyer, mapOf(VehicleA to T0)))
+        val later = FakeClock(T0 + Duration.ofDays(2))
         val auctions = FakeAuctionRepository(
             anAuction(vehicleId = VehicleA, bids = listOf(aBid(bidder = TheBuyer, amount = Money(21_000)))),
         )
 
-        AdvanceAuctions(auctions, FakeDomainEventBus(), FakeClock(T0 + Duration.ofDays(2)))()
+        AdvanceAuctions(auctions, FakeDomainEventBus(), later)()
 
-        assertTrue(VehicleA in watchlists.get(TheBuyer))
+        val tracked = ObserveTrackedVehicles(watchlists, FakeVehicleRepository(aVehicle(id = VehicleA)), auctions, later)(TheBuyer).first()
+        assertTrue(tracked.single().summary.status is AuctionStatus.Ended)
     }
 }

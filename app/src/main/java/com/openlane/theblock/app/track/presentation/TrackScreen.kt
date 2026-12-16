@@ -48,13 +48,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlane.theblock.R
-import com.openlane.theblock.app.find.presentation.components.PreviewVehicles
-import com.openlane.theblock.app.find.presentation.components.VehicleCard
 import com.openlane.theblock.app.track.domain.TrackedVehicle
 import com.openlane.theblock.core.domain.VehicleId
 import com.openlane.theblock.core.presentation.CollapsibleEnter
 import com.openlane.theblock.core.presentation.CollapsibleExit
 import com.openlane.theblock.core.presentation.EmptyState
+import com.openlane.theblock.core.presentation.PreviewVehicles
 import com.openlane.theblock.core.presentation.ResultCountPill
 import com.openlane.theblock.core.presentation.ScrollToTopOnChange
 import com.openlane.theblock.core.presentation.SearchField
@@ -63,6 +62,7 @@ import com.openlane.theblock.core.presentation.SegmentedTabs
 import com.openlane.theblock.core.presentation.SortMenu
 import com.openlane.theblock.core.presentation.SortMenuOption
 import com.openlane.theblock.core.presentation.TopBar
+import com.openlane.theblock.core.presentation.VehicleCard
 import com.openlane.theblock.core.presentation.rememberCollapseOnScroll
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Duration

@@ -2,7 +2,7 @@ package com.openlane.theblock.app.detail.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.openlane.theblock.app.find.domain.ObserveVehicleDetail
+import com.openlane.theblock.app.detail.domain.ObserveVehicleDetail
 import com.openlane.theblock.app.login.domain.Buyer
 import com.openlane.theblock.app.login.domain.ObserveCurrentBuyer
 import com.openlane.theblock.app.track.domain.IsWatched
@@ -28,6 +28,7 @@ import com.openlane.theblock.rules.MainDispatcherRule
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -100,7 +101,7 @@ class DetailViewModelTest {
     }
 
     @Test
-    fun `buy now wins the car and sets a message`() = runTest {
+    fun `VM-BID-05 buy now wins the car and sets a message`() = runTest {
         viewModel.standing.test {
             awaitItem()
 
@@ -130,5 +131,30 @@ class DetailViewModelTest {
         viewModel.onMessageShown()
         viewModel.onWatchToggle()
         assertNull(viewModel.message.value)
+    }
+
+    @Test
+    fun `a second bid while winning is rejected`() = runTest {
+        viewModel.onPlaceBid(Money(20_000))
+        viewModel.onPlaceBid(Money(21_000))
+
+        assertEquals(DetailMessage.Rejected(Rejection.AlreadyHighBidder), viewModel.message.value)
+    }
+
+    @Test
+    fun `a bid at buy now is rejected`() = runTest {
+        viewModel.onPlaceBid(Money(30_000))
+
+        assertEquals(DetailMessage.Rejected(Rejection.AtOrAboveBuyNow(Money(30_000))), viewModel.message.value)
+    }
+
+    @Test
+    fun `buy now after the car is sold is rejected`() = runTest {
+        viewModel.onBuyNow()
+        viewModel.onMessageShown()
+
+        viewModel.onBuyNow()
+
+        assertTrue(viewModel.message.value is DetailMessage.Rejected)
     }
 }

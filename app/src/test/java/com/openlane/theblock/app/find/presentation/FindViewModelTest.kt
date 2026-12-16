@@ -95,6 +95,20 @@ class FindViewModelTest {
     }
 
     @Test
+    fun `VM-FIND-03 rapid typing settles on the latest query`() = runTest {
+        viewModel.vehicles.test {
+            awaitIds()
+
+            viewModel.onQueryChange("t")
+            viewModel.onQueryChange("te")
+            viewModel.onQueryChange("mazda")
+
+            assertEquals(listOf("mazda"), expectMostRecentItem()!!.map { it.vehicle.id.value })
+            assertEquals("mazda", viewModel.query.value.text)
+        }
+    }
+
+    @Test
     fun `VM-FIND-04 toggling a filter updates the query and the vehicles`() = runTest {
         viewModel.vehicles.test {
             awaitIds()

@@ -47,7 +47,6 @@ class LoginViewModelTest {
 
         assertEquals(Buyer(MockAccount.buyerId, "Josh"), session.current())
         assertFalse(viewModel.isSigningIn.value)
-        assertFalse(viewModel.invalidCredentials.value)
     }
 
     @Test

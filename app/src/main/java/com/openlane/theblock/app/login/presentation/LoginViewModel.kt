@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.openlane.theblock.app.login.domain.Credentials
 import com.openlane.theblock.app.login.domain.SignIn
-import com.openlane.theblock.app.login.domain.SignInResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
 import javax.inject.Inject
@@ -27,9 +26,6 @@ class LoginViewModel @Inject constructor(
     private val _isSigningIn = MutableStateFlow(false)
     val isSigningIn: StateFlow<Boolean> = _isSigningIn.asStateFlow()
 
-    private val _invalidCredentials = MutableStateFlow(false)
-    val invalidCredentials: StateFlow<Boolean> = _invalidCredentials.asStateFlow()
-
     private val _signInFailed = MutableStateFlow(false)
     val signInFailed: StateFlow<Boolean> = _signInFailed.asStateFlow()
 
@@ -40,13 +36,11 @@ class LoginViewModel @Inject constructor(
 
     fun onUsernameChange(value: String) {
         username.value = value
-        _invalidCredentials.value = false
         _signInFailed.value = false
     }
 
     fun onPasswordChange(value: String) {
         password.value = value
-        _invalidCredentials.value = false
         _signInFailed.value = false
     }
 
@@ -55,9 +49,8 @@ class LoginViewModel @Inject constructor(
         viewModelScope.launch {
             _isSigningIn.value = true
             try {
-                val result = signIn(Credentials(username.value, password.value))
-                _invalidCredentials.value = result is SignInResult.InvalidCredentials
-                if (result is SignInResult.Success) password.value = ""
+                signIn(Credentials(username.value, password.value))
+                password.value = ""
             } catch (expected: IOException) {
                 _signInFailed.value = true
             } finally {

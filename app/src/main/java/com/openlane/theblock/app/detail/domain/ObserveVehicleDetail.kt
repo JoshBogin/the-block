@@ -1,5 +1,7 @@
-package com.openlane.theblock.app.find.domain
+package com.openlane.theblock.app.detail.domain
 
+import com.openlane.theblock.app.find.domain.Vehicle
+import com.openlane.theblock.app.find.domain.VehicleRepository
 import com.openlane.theblock.core.domain.VehicleId
 import com.openlane.theblock.core.domain.auction.Auction
 import com.openlane.theblock.core.domain.auction.AuctionRepository

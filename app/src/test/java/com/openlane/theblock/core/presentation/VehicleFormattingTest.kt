@@ -2,6 +2,8 @@ package com.openlane.theblock.core.presentation
 
 import com.openlane.theblock.core.domain.Money
 import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -32,5 +34,13 @@ class VehicleFormattingTest {
         assertEquals("4:59", Duration.ofSeconds(299).compact())
         assertEquals("0:20", Duration.ofSeconds(20).compact())
         assertEquals("0:00", Duration.ofSeconds(-5).compact())
+    }
+
+    @Test
+    fun `short dates use the given zone`() {
+        val instant = Instant.parse("2026-12-12T03:00:00Z")
+
+        assertEquals("Dec 12", instant.shortDate(ZoneId.of("UTC")))
+        assertEquals("Dec 11", instant.shortDate(ZoneId.of("America/Toronto")))
     }
 }

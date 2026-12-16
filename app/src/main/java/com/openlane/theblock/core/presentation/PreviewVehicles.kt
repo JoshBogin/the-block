@@ -1,4 +1,4 @@
-package com.openlane.theblock.app.find.presentation.components
+package com.openlane.theblock.core.presentation
 
 import com.openlane.theblock.app.find.domain.BodyStyle
 import com.openlane.theblock.app.find.domain.ConditionGrade
@@ -6,7 +6,6 @@ import com.openlane.theblock.app.find.domain.Dealership
 import com.openlane.theblock.app.find.domain.Drivetrain
 import com.openlane.theblock.app.find.domain.FuelType
 import com.openlane.theblock.app.find.domain.Location
-import com.openlane.theblock.app.find.domain.MakeModel
 import com.openlane.theblock.app.find.domain.ModelYear
 import com.openlane.theblock.app.find.domain.Odometer
 import com.openlane.theblock.app.find.domain.TitleStatus
@@ -14,8 +13,6 @@ import com.openlane.theblock.app.find.domain.Transmission
 import com.openlane.theblock.app.find.domain.Vehicle
 import com.openlane.theblock.app.find.domain.VehicleSummary
 import com.openlane.theblock.app.find.domain.Vin
-import com.openlane.theblock.app.find.presentation.FilterActions
-import com.openlane.theblock.app.find.presentation.FilterGroup
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.domain.VehicleId
 import com.openlane.theblock.core.domain.auction.AuctionStatus
@@ -87,19 +84,4 @@ internal object PreviewVehicles {
         lot = lot,
         photos = emptyList(),
     )
-}
-
-internal object PreviewFilterActions : FilterActions {
-    override fun onMakeToggle(make: String) = Unit
-    override fun onModelToggle(model: MakeModel) = Unit
-    override fun onBodyStyleToggle(style: BodyStyle) = Unit
-    override fun onFuelTypeToggle(fuel: FuelType) = Unit
-    override fun onTitleStatusToggle(status: TitleStatus) = Unit
-    override fun onDrivetrainToggle(drivetrain: Drivetrain) = Unit
-    override fun onTransmissionToggle(transmission: Transmission) = Unit
-    override fun onMinGradeSelect(min: Double?) = Unit
-    override fun onPriceRangeChange(min: Money?, max: Money?) = Unit
-    override fun onYearRangeChange(min: Int?, max: Int?) = Unit
-    override fun onKmRangeChange(min: Int?, max: Int?) = Unit
-    override fun onResetFilters(group: FilterGroup?) = Unit
 }

@@ -34,12 +34,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.core.domain.BidIncrement
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.domain.auction.Auction
 import com.openlane.theblock.core.presentation.format
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 private val DigitsOnly = InputTransformation.maxLengthReject(7).then {
     if (!asCharSequence().all(Char::isDigit)) revertAllChanges()
@@ -51,6 +54,7 @@ fun BidSheet(
     auction: Auction,
     onPlaceBid: (Money) -> Unit,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val minimum = auction.minimumNextBid
     val increment = auction.currentBid?.let(BidIncrement::forBid) ?: BidIncrement.forBid(minimum)
@@ -67,6 +71,7 @@ fun BidSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = colorScheme.surface,
+        modifier = modifier,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -87,7 +92,7 @@ fun BidSheet(
             OutlinedTextField(
                 state = amountState,
                 label = { Text(stringResource(R.string.your_bid)) },
-                prefix = { Text("$") },
+                prefix = { Text(stringResource(R.string.currency_prefix)) },
                 inputTransformation = DigitsOnly,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -160,5 +165,13 @@ fun BidSheet(
                 }
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun BidSheetPreview() {
+    TheBlockAppTheme {
+        BidSheet(auction = PreviewDetail.live.auction, onPlaceBid = {}, onDismiss = {})
     }
 }

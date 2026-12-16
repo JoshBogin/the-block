@@ -16,7 +16,9 @@ class MainActivity : ComponentActivity() {
     private val appViewModel: AppViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen().setKeepOnScreenCondition { appViewModel.authState.value == AppAuthState.Initializing }
+        installSplashScreen().setKeepOnScreenCondition {
+            appViewModel.authState.value == AppAuthState.Initializing || appViewModel.themeMode.value == null
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent { App() }

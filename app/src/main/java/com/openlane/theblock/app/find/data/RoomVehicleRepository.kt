@@ -1,5 +1,7 @@
 package com.openlane.theblock.app.find.data
 
+import androidx.room.withTransaction
+import com.openlane.theblock.app.data.TheBlockDatabase
 import com.openlane.theblock.app.find.domain.CatalogStatus
 import com.openlane.theblock.app.find.domain.Vehicle
 import com.openlane.theblock.app.find.domain.VehicleRepository
@@ -19,6 +21,7 @@ class RoomVehicleRepository @Inject constructor(
     private val api: VehicleFeedApi,
     private val dao: VehicleDao,
     private val auctionSeeder: AuctionSeeder,
+    private val database: TheBlockDatabase,
 ) : VehicleRepository {
     private val _status = MutableStateFlow(CatalogStatus.Loading)
     override val status: Flow<CatalogStatus> = _status.asStateFlow()
@@ -31,8 +34,10 @@ class RoomVehicleRepository @Inject constructor(
         _status.value = CatalogStatus.Loading
         val result = try {
             val feed = api.fetchVehicles()
-            dao.upsertAll(feed.mapNotNull { it.toVehicleOrNull() }.map { it.toEntity() })
-            auctionSeeder.seed(feed)
+            database.withTransaction {
+                dao.upsertAll(feed.mapNotNull { it.toVehicleOrNull() }.map { it.toEntity() })
+                auctionSeeder.seed(feed)
+            }
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e

@@ -51,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -72,20 +71,20 @@ import com.openlane.theblock.app.find.domain.VehicleSort
 import com.openlane.theblock.app.find.domain.VehicleSummary
 import com.openlane.theblock.app.find.presentation.components.AllFiltersDialog
 import com.openlane.theblock.app.find.presentation.components.FilterSheet
-import com.openlane.theblock.app.find.presentation.components.PreviewVehicles
-import com.openlane.theblock.app.find.presentation.components.VehicleCard
 import com.openlane.theblock.core.domain.VehicleId
 import com.openlane.theblock.core.presentation.CollapsibleEnter
 import com.openlane.theblock.core.presentation.CollapsibleExit
 import com.openlane.theblock.core.presentation.EmptyState
 import com.openlane.theblock.core.presentation.IconSnackbarVisuals
 import com.openlane.theblock.core.presentation.LocalSnackbarHostState
+import com.openlane.theblock.core.presentation.PreviewVehicles
 import com.openlane.theblock.core.presentation.ResultCountPill
 import com.openlane.theblock.core.presentation.ScrollToTopOnChange
 import com.openlane.theblock.core.presentation.SearchField
 import com.openlane.theblock.core.presentation.SortMenu
 import com.openlane.theblock.core.presentation.SortMenuOption
 import com.openlane.theblock.core.presentation.TopBar
+import com.openlane.theblock.core.presentation.VehicleCard
 import com.openlane.theblock.core.presentation.rememberCollapseOnScroll
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Instant
@@ -279,7 +278,7 @@ private fun FindHeader(
                         options = SortOptions,
                         selected = query.sort,
                         onSelect = onSortSelect,
-                        modifier = Modifier.alpha(if (sortEnabled) 1f else 0.4f),
+                        enabled = sortEnabled,
                     )
                 }
             }

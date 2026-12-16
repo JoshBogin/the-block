@@ -82,6 +82,10 @@ data class ExtendedColors(
     val accent: Color,
     val link: Color,
     val brandMark: Color,
+    val loginHero: Color,
+    val onLoginHero: Color,
+    val loginHeroSubtitle: Color,
+    val onPill: Color,
 )
 
 private val LightExtendedColors = ExtendedColors(
@@ -91,6 +95,10 @@ private val LightExtendedColors = ExtendedColors(
     accent = OpenlaneBlue,
     link = LinkLight,
     brandMark = OpenlaneNavy,
+    loginHero = LoginHeroLight,
+    onLoginHero = White,
+    loginHeroSubtitle = LoginHeroSubtitle,
+    onPill = White,
 )
 
 private val DarkExtendedColors = ExtendedColors(
@@ -100,6 +108,10 @@ private val DarkExtendedColors = ExtendedColors(
     accent = LinkDark,
     link = LinkDark,
     brandMark = White,
+    loginHero = LoginHeroDark,
+    onLoginHero = White,
+    loginHeroSubtitle = LoginHeroSubtitle,
+    onPill = White,
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }

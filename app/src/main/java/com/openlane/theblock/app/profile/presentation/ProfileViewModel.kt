@@ -16,10 +16,13 @@ import com.openlane.theblock.core.domain.Clock
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.presentation.minuteTicks
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
@@ -28,6 +31,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class ProfileStats(val carsBought: Int = 0, val carsBidOn: Int = 0, val totalSpent: Money = Money.Zero)
+
+enum class ProfileMessage { ThemeNotSaved, SignOutFailed }
 
 private data class ProfileActivity(val purchases: List<Purchase> = emptyList(), val stats: ProfileStats = ProfileStats())
 
@@ -73,11 +78,30 @@ class ProfileViewModel @Inject constructor(
     val themeMode: StateFlow<ThemeMode> = observeThemeMode()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.System)
 
+    private val _message = MutableStateFlow<ProfileMessage?>(null)
+    val message: StateFlow<ProfileMessage?> = _message.asStateFlow()
+
     fun onThemeSelect(mode: ThemeMode) {
-        viewModelScope.launch { setThemeMode(mode) }
+        viewModelScope.launch {
+            try {
+                setThemeMode(mode)
+            } catch (expected: IOException) {
+                _message.value = ProfileMessage.ThemeNotSaved
+            }
+        }
     }
 
     fun onSignOut() {
-        viewModelScope.launch { signOut() }
+        viewModelScope.launch {
+            try {
+                signOut()
+            } catch (expected: IOException) {
+                _message.value = ProfileMessage.SignOutFailed
+            }
+        }
+    }
+
+    fun onMessageShown() {
+        _message.value = null
     }
 }

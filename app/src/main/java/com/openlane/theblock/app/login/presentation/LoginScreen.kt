@@ -3,7 +3,6 @@ package com.openlane.theblock.app.login.presentation
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +59,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -69,9 +69,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlane.theblock.R
 import com.openlane.theblock.core.presentation.LightStatusBarIcons
-import com.openlane.theblock.ui.theme.LoginHeroDark
-import com.openlane.theblock.ui.theme.LoginHeroLight
-import com.openlane.theblock.ui.theme.LoginHeroSubtitle
+import com.openlane.theblock.ui.theme.LocalExtendedColors
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import kotlinx.coroutines.flow.collectLatest
 
@@ -82,7 +80,6 @@ fun LoginScreen(
 ) {
     val canSubmit by viewModel.canSubmit.collectAsStateWithLifecycle()
     val isSigningIn by viewModel.isSigningIn.collectAsStateWithLifecycle()
-    val invalidCredentials by viewModel.invalidCredentials.collectAsStateWithLifecycle()
     val signInFailed by viewModel.signInFailed.collectAsStateWithLifecycle()
     val username = rememberTextFieldState()
     val password = rememberTextFieldState()
@@ -101,7 +98,6 @@ fun LoginScreen(
         password = password,
         canSubmit = canSubmit,
         isSigningIn = isSigningIn,
-        invalidCredentials = invalidCredentials,
         signInFailed = signInFailed,
         onSubmit = viewModel::onSubmit,
         modifier = modifier,
@@ -114,7 +110,6 @@ private fun LoginContent(
     password: TextFieldState,
     canSubmit: Boolean,
     isSigningIn: Boolean,
-    invalidCredentials: Boolean,
     signInFailed: Boolean,
     onSubmit: () -> Unit,
     modifier: Modifier = Modifier,
@@ -122,8 +117,8 @@ private fun LoginContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(if (isSystemInDarkTheme()) LoginHeroDark else LoginHeroLight)
-            .tireTracks(Color.White.copy(alpha = 0.07f)),
+            .background(LocalExtendedColors.current.loginHero)
+            .tireTracks(LocalExtendedColors.current.onLoginHero.copy(alpha = 0.07f)),
     ) {
         LoginHero(
             Modifier
@@ -135,7 +130,6 @@ private fun LoginContent(
             password = password,
             canSubmit = canSubmit,
             isSigningIn = isSigningIn,
-            invalidCredentials = invalidCredentials,
             signInFailed = signInFailed,
             onSubmit = onSubmit,
             modifier = Modifier.fillMaxHeight(0.5f),
@@ -160,12 +154,12 @@ private fun LoginHero(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.app_name),
                 style = typography.displaySmall,
-                color = Color.White,
+                color = LocalExtendedColors.current.onLoginHero,
             )
             Text(
                 text = stringResource(R.string.login_tagline),
                 style = typography.bodyLarge,
-                color = LoginHeroSubtitle,
+                color = LocalExtendedColors.current.loginHeroSubtitle,
                 modifier = Modifier.widthIn(max = 300.dp),
             )
         }
@@ -178,18 +172,16 @@ private fun LoginForm(
     password: TextFieldState,
     canSubmit: Boolean,
     isSigningIn: Boolean,
-    invalidCredentials: Boolean,
     signInFailed: Boolean,
     onSubmit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
-    val errorRes = when {
-        invalidCredentials -> R.string.login_invalid
-        signInFailed -> R.string.login_failed
-        else -> null
+    val errorMessage: (@Composable () -> Unit)? = if (signInFailed) {
+        { Text(stringResource(R.string.login_failed)) }
+    } else {
+        null
     }
-    val invalidMessage: (@Composable () -> Unit)? = errorRes?.let { { Text(stringResource(it)) } }
 
     Surface(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
@@ -243,8 +235,8 @@ private fun LoginForm(
                             onToggle = { passwordVisible = !passwordVisible },
                         )
                     },
-                    isError = errorRes != null,
-                    supportingText = invalidMessage,
+                    isError = signInFailed,
+                    supportingText = errorMessage,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     onKeyboardAction = { onSubmit() },
                     shape = RoundedCornerShape(12.dp),
@@ -302,9 +294,10 @@ private fun SignInButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val signingIn = stringResource(R.string.login_signing_in)
     Button(
-        onClick = onClick,
-        enabled = enabled,
+        onClick = { if (!loading) onClick() },
+        enabled = enabled || loading,
         colors = ButtonDefaults.buttonColors(
             containerColor = colorScheme.tertiary,
             contentColor = colorScheme.onTertiary,
@@ -317,7 +310,9 @@ private fun SignInButton(
             CircularProgressIndicator(
                 strokeWidth = 2.dp,
                 color = colorScheme.onTertiary,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier
+                    .size(20.dp)
+                    .semantics { contentDescription = signingIn },
             )
         } else {
             Text(text = stringResource(R.string.login_submit), style = typography.labelLarge)
@@ -366,7 +361,6 @@ private fun LoginContentPreview() {
             password = TextFieldState(),
             canSubmit = false,
             isSigningIn = false,
-            invalidCredentials = false,
             signInFailed = false,
             onSubmit = {},
         )

@@ -147,6 +147,7 @@ Fake `Clock`. Increment is tiered on the current bid: $100 under $10,000, $250 u
 | WATCH-11 | Bid on already watched | E | U | Buyer bids on watched A / still watched once, count unchanged. |
 | WATCH-10 | Ended lot stays watched | E | U | Auction ends / still in watchlist with ended status. *Confirm*. |
 | WATCH-12 | Added time | H | U | Adding A records the time; adding it again keeps the first time. |
+| WATCH-13 | Unwatch | H | U | `UnwatchVehicle` removes only that vehicle; unwatching an unwatched vehicle changes nothing. |
 | TRACK-01 | Observe tracked vehicles | H | U | `ObserveTrackedVehicles` lists watched vehicles with their summary and added time. |
 | TRACK-02 | Untrack | H | U | Untracking removes the vehicle from the list. |
 
@@ -241,6 +242,41 @@ Test each public function's effect on the small StateFlows with fakes and `runTe
 | UI-NOTE-04 | Empty sheet | E | UI | No notifications / empty-state message. |
 | UI-LOGIN-01 | Login | H/S | UI | Valid → Find; invalid → error text. |
 | UI-NAV-01 | Bottom nav | H | UI | Find, Bids, Track, Profile reachable; selected tab highlighted. |
+
+## 11a. Data, app wiring and use cases
+
+| ID | Case | Type | Layer | Given / When / Then |
+|---|---|---|---|---|
+| SEED-01 | Started lot seed | H | U | Feed lot already started / one `SeedBidders` bid at `current_bid`, `bidCount` from JSON. |
+| SEED-02 | Upcoming lot seed | E | U | Feed lot not started / seeded bids and count dropped. |
+| SEED-03 | No current bid | E | U | Null `current_bid` / no bids, no high bidder. |
+| SEED-04 | Missing auction fields | S | U | No `id`, `lot` or `starting_bid` / record skipped. |
+| SEED-05 | Re-seed keeps state | E | I | Buyer bids, seeder runs again / schedule and bids unchanged. |
+| SEED-06 | One auction per record | H | I | Valid and invalid records / only valid ones stored. |
+| REPO-AUC-01 | Entity round trip | H | U | Auction with reserve, milestones, extension / unchanged after entity mapping. |
+| REPO-AUC-02 | Bid order | E | U | Bids restored by `placedAt`, then amount. |
+| REPO-AUC-03 | Unknown auction | S | I | `get` is null; `update` is `Rejected(NotFound)`. |
+| REPO-AUC-04 | Update saves only accepted | H/S | I | Accepted change persisted; rejected change leaves the row untouched. |
+| REPO-AUC-05 | Concurrent bids | E | I | Two updates at once / applied one after the other. |
+| REPO-AUC-06 | Observe | H | I | Saved change emits a new value. |
+| REPO-AUC-07 | Bid-on query | H | I | `observeBidOnBy` lists only auctions the buyer bid on. |
+| STORE-01 | Session saved | H | U | No buyer at first; saved buyer read back. |
+| STORE-02 | Session cleared | H | U | `setCurrent(null)` emits null. |
+| STORE-03 | Theme setting | H | U | Defaults to System; saved mode emitted. |
+| UC-01 | PlaceBid accepted | H | U | Saved, events published with the clock's time. |
+| UC-02 | PlaceBid rejected | S | U | Nothing published. |
+| UC-03 | PlaceBid unknown vehicle | S | U | `Rejected(NotFound)`. |
+| UC-04 | BuyNow | H | U | Saved as bought, `AuctionWon` published. |
+| UC-05 | BuyNow after end | S | U | `Rejected(NotLive)`, nothing published. |
+| CAT-01 | Catalog status, empty cache | S | U | Follows the refresh: Loading, then Failed. |
+| CAT-02 | Catalog status, cached | E | U | Cached vehicles count as Ready even after a failed refresh. |
+| CAT-03 | RefreshVehicles | H | U | Returns the repository result. |
+| APP-01 | Auth state, signed out | H | U | No buyer / `NotAuthenticated`. |
+| APP-02 | Auth state changes | H | U | Sign in / `Authenticated`; sign out / `NotAuthenticated`. |
+| APP-03 | Theme mode | H | U | Follows the saved setting. |
+| APP-04 | Startup refresh | H | U | `AppEventHandlers.start` refreshes the catalog. |
+| APP-05 | Bid reactions | H | U | Buyer bid / vehicle watched; rival bids after its delay. |
+| APP-06 | Auction ticker | H | U | Every 30 s `AdvanceAuctions` runs (ending soon, then won). |
 
 ## 12. Fixtures and fakes
 

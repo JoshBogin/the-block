@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
@@ -61,8 +62,10 @@ import com.openlane.theblock.app.find.domain.FilterOptions
 import com.openlane.theblock.app.find.domain.VehicleQuery
 import com.openlane.theblock.app.find.presentation.FilterActions
 import com.openlane.theblock.core.domain.Money
+import com.openlane.theblock.core.presentation.PreviewVehicles
 import com.openlane.theblock.core.presentation.format
 import com.openlane.theblock.core.presentation.formatKm
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
@@ -457,4 +460,33 @@ private fun BoundInput(
 
 private val DigitsOnly = InputTransformation.maxLengthReject(7).then {
     if (!asCharSequence().all(Char::isDigit)) revertAllChanges()
+}
+
+@PreviewLightDark
+@Composable
+private fun PriceFilterPreview() {
+    TheBlockAppTheme {
+        PriceFilter(
+            query = VehicleQuery(),
+            options = FilterOptions.from(PreviewVehicles.all, VehicleQuery()),
+            actions = PreviewFilterActions,
+            showInputs = true,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun FilterActionsBarPreview() {
+    TheBlockAppTheme {
+        FilterActionsBar(resultCount = 24, onReset = {}, onShowResults = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun OptionCheckRowPreview() {
+    TheBlockAppTheme {
+        OptionCheckRow(label = PreviewVehicles.live.vehicle.make, count = 4, checked = true, onToggle = {})
+    }
 }

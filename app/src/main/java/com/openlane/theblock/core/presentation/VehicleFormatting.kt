@@ -1,9 +1,11 @@
 package com.openlane.theblock.core.presentation
 
 import com.openlane.theblock.core.domain.Money
-import com.openlane.theblock.core.presentation.SecondsCountdown
 import java.text.NumberFormat
 import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 private val moneyFormat: NumberFormat = NumberFormat.getCurrencyInstance(Locale.CANADA).apply {
@@ -12,6 +14,10 @@ private val moneyFormat: NumberFormat = NumberFormat.getCurrencyInstance(Locale.
 private val numberFormat: NumberFormat = NumberFormat.getIntegerInstance(Locale.CANADA)
 
 fun Money.format(): String = moneyFormat.format(dollars)
+
+private val shortDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d", Locale.CANADA)
+
+fun Instant.shortDate(zone: ZoneId = ZoneId.systemDefault()): String = shortDateFormat.format(atZone(zone))
 
 fun formatKm(km: Int): String = "${numberFormat.format(km)} km"
 

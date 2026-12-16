@@ -35,7 +35,8 @@ import com.openlane.theblock.R
 import com.openlane.theblock.app.find.domain.FilterOptions
 import com.openlane.theblock.app.find.domain.VehicleQuery
 import com.openlane.theblock.app.find.presentation.FilterActions
-import com.openlane.theblock.app.find.presentation.label
+import com.openlane.theblock.core.presentation.PreviewVehicles
+import com.openlane.theblock.core.presentation.label
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 @Composable
@@ -46,6 +47,7 @@ fun AllFiltersDialog(
     actions: FilterActions,
     onOpenMakeModel: () -> Unit,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Dialog(
         onDismissRequest = onDismiss,
@@ -58,6 +60,7 @@ fun AllFiltersDialog(
             actions = actions,
             onOpenMakeModel = onOpenMakeModel,
             onDismiss = onDismiss,
+            modifier = modifier,
         )
     }
 }

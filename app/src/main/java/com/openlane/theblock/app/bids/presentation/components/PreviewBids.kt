@@ -3,13 +3,13 @@ package com.openlane.theblock.app.bids.presentation.components
 import com.openlane.theblock.app.bids.domain.MyBidSummary
 import com.openlane.theblock.app.bids.presentation.BidItem
 import com.openlane.theblock.app.find.domain.Vehicle
-import com.openlane.theblock.app.find.presentation.components.PreviewVehicles
 import com.openlane.theblock.core.domain.BuyerId
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.domain.auction.Auction
 import com.openlane.theblock.core.domain.auction.AuctionSchedule
 import com.openlane.theblock.core.domain.auction.Bid
 import com.openlane.theblock.core.domain.auction.BidId
+import com.openlane.theblock.core.presentation.PreviewVehicles
 import com.openlane.theblock.core.presentation.standingOf
 import java.time.Duration
 import java.time.Instant

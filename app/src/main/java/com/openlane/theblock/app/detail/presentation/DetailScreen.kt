@@ -49,10 +49,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.domain.VehicleDetail
 import com.openlane.theblock.app.detail.presentation.components.AuctionStats
 import com.openlane.theblock.app.detail.presentation.components.BidSheet
 import com.openlane.theblock.app.detail.presentation.components.BuyNowDialog
@@ -62,7 +62,6 @@ import com.openlane.theblock.app.detail.presentation.components.PhotoHeaderHeigh
 import com.openlane.theblock.app.detail.presentation.components.SpecsCard
 import com.openlane.theblock.app.detail.presentation.components.StandingBanner
 import com.openlane.theblock.app.find.domain.Vehicle
-import com.openlane.theblock.app.find.domain.VehicleDetail
 import com.openlane.theblock.core.domain.BuyerId
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.domain.auction.Auction
@@ -77,6 +76,8 @@ import com.openlane.theblock.core.presentation.acceptsBids
 import com.openlane.theblock.core.presentation.compact
 import com.openlane.theblock.core.presentation.format
 import com.openlane.theblock.core.presentation.formatKm
+import com.openlane.theblock.core.presentation.vehicleTitle
+import com.openlane.theblock.ui.theme.DetailTitleStyle
 import com.openlane.theblock.ui.theme.SchibstedGrotesk
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Duration
@@ -135,7 +136,7 @@ fun DetailScreen(
     val buyNowPrice = current.auction.buyNow
     if (showBuyNow && buyNowPrice != null) {
         BuyNowDialog(
-            title = current.vehicle.headline,
+            title = vehicleTitle(current.vehicle),
             price = buyNowPrice,
             onConfirm = viewModel::onBuyNow,
             onDismiss = { showBuyNow = false },
@@ -197,7 +198,7 @@ private fun DetailContent(
                 .verticalScroll(scrollState),
         ) {
             PhotoHeader(
-                title = vehicle.headline,
+                title = vehicleTitle(vehicle),
                 photos = vehicle.photos,
                 isSold = auction.statusAt(now).isSold(),
                 isWatched = isWatched,
@@ -228,7 +229,7 @@ private fun Heading(vehicle: Vehicle, modifier: Modifier = Modifier) {
         )
         Text(
             text = buildAnnotatedString {
-                append(vehicle.headline)
+                append(vehicleTitle(vehicle))
                 if (vehicle.trim.isNotBlank()) {
                     withStyle(
                         SpanStyle(
@@ -240,14 +241,14 @@ private fun Heading(vehicle: Vehicle, modifier: Modifier = Modifier) {
                     ) { append(" ${vehicle.trim}") }
                 }
             },
-            style = typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 32.sp),
+            style = DetailTitleStyle,
             color = colorScheme.secondary,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Icon(Icons.Outlined.Place, contentDescription = null, tint = colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                 Text(
-                    "${vehicle.location.city}, ${vehicle.location.province}",
+                    stringResource(R.string.city_province, vehicle.location.city, vehicle.location.province),
                     style = typography.bodyMedium,
                     color = colorScheme.onSurfaceVariant,
                 )
@@ -342,8 +343,6 @@ private fun ActionText(text: String, color: Color = Color.Unspecified) {
         overflow = TextOverflow.Ellipsis,
     )
 }
-
-private val Vehicle.headline: String get() = "${year.value} $make $model"
 
 private fun AuctionStatus.isSold() =
     this == AuctionStatus.Ended(AuctionResult.Sold) || this == AuctionStatus.Ended(AuctionResult.SoldBuyNow)

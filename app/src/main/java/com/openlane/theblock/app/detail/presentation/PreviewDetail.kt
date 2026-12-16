@@ -1,5 +1,6 @@
 package com.openlane.theblock.app.detail.presentation
 
+import com.openlane.theblock.app.detail.domain.VehicleDetail
 import com.openlane.theblock.app.find.domain.BodyStyle
 import com.openlane.theblock.app.find.domain.ConditionGrade
 import com.openlane.theblock.app.find.domain.DamageNote
@@ -12,7 +13,6 @@ import com.openlane.theblock.app.find.domain.Odometer
 import com.openlane.theblock.app.find.domain.TitleStatus
 import com.openlane.theblock.app.find.domain.Transmission
 import com.openlane.theblock.app.find.domain.Vehicle
-import com.openlane.theblock.app.find.domain.VehicleDetail
 import com.openlane.theblock.app.find.domain.Vin
 import com.openlane.theblock.core.domain.BuyerId
 import com.openlane.theblock.core.domain.Money

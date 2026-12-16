@@ -4,8 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.openlane.theblock.app.data.Route
-import com.openlane.theblock.app.find.domain.ObserveVehicleDetail
-import com.openlane.theblock.app.find.domain.VehicleDetail
+import com.openlane.theblock.app.detail.domain.ObserveVehicleDetail
+import com.openlane.theblock.app.detail.domain.VehicleDetail
 import com.openlane.theblock.app.login.domain.ObserveCurrentBuyer
 import com.openlane.theblock.app.track.domain.IsWatched
 import com.openlane.theblock.app.track.domain.ToggleWatch
@@ -75,9 +75,11 @@ class DetailViewModel @Inject constructor(
         .flatMapLatest { isWatched(it, vehicleId) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    val standing: StateFlow<BuyerStanding> = combine(detail, buyer, now) { detail, buyer, now ->
+    val standing: StateFlow<BuyerStanding> = combine(detail, buyerId, now) { detail, buyer, now ->
         detail?.auction?.standingOf(buyer, now) ?: BuyerStanding.None
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), BuyerStanding.None)
+
+    private var isSubmitting = false
 
     private val _message = MutableStateFlow<DetailMessage?>(null)
     val message: StateFlow<DetailMessage?> = _message.asStateFlow()
@@ -88,21 +90,17 @@ class DetailViewModel @Inject constructor(
         }
     }
 
-    fun onPlaceBid(amount: Money) {
-        viewModelScope.launch {
-            _message.value = when (val outcome = placeBid(vehicleId, currentBuyer(), amount)) {
-                is AuctionOutcome.Accepted -> DetailMessage.BidPlaced(amount)
-                is AuctionOutcome.Rejected -> DetailMessage.Rejected(outcome.reason)
-            }
+    fun onPlaceBid(amount: Money) = submit {
+        when (val outcome = placeBid(vehicleId, currentBuyer(), amount)) {
+            is AuctionOutcome.Accepted -> DetailMessage.BidPlaced(amount)
+            is AuctionOutcome.Rejected -> DetailMessage.Rejected(outcome.reason)
         }
     }
 
-    fun onBuyNow() {
-        viewModelScope.launch {
-            _message.value = when (val outcome = buyNow(vehicleId, currentBuyer())) {
-                is AuctionOutcome.Accepted -> DetailMessage.Purchased
-                is AuctionOutcome.Rejected -> DetailMessage.Rejected(outcome.reason)
-            }
+    fun onBuyNow() = submit {
+        when (val outcome = buyNow(vehicleId, currentBuyer())) {
+            is AuctionOutcome.Accepted -> DetailMessage.Purchased
+            is AuctionOutcome.Rejected -> DetailMessage.Rejected(outcome.reason)
         }
     }
 
@@ -111,4 +109,16 @@ class DetailViewModel @Inject constructor(
     }
 
     private suspend fun currentBuyer(): BuyerId = buyer.first()
+
+    private fun submit(action: suspend () -> DetailMessage) {
+        if (isSubmitting) return
+        isSubmitting = true
+        viewModelScope.launch {
+            try {
+                _message.value = action()
+            } finally {
+                isSubmitting = false
+            }
+        }
+    }
 }

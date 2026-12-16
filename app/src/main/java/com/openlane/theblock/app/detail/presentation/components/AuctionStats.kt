@@ -21,8 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.core.domain.auction.Auction
 import com.openlane.theblock.core.domain.auction.AuctionResult
 import com.openlane.theblock.core.domain.auction.AuctionStatus
@@ -30,15 +32,12 @@ import com.openlane.theblock.core.presentation.BuyerStanding
 import com.openlane.theblock.core.presentation.compact
 import com.openlane.theblock.core.presentation.format
 import com.openlane.theblock.core.presentation.rememberRecentlyExtended
+import com.openlane.theblock.core.presentation.shortDate
 import com.openlane.theblock.core.presentation.textColor
 import com.openlane.theblock.core.presentation.timeUrgency
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Duration
 import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
-
-private val EndedFormat = DateTimeFormatter.ofPattern("MMM d", Locale.US)
 
 private data class Stat(val label: String, val value: String, val color: Color? = null, val caption: String? = null)
 
@@ -83,7 +82,7 @@ fun AuctionStats(
             )
             is AuctionStatus.Ended -> Stat(
                 stringResource(R.string.auction_ended),
-                EndedFormat.format(auction.schedule.endsAt.atZone(ZoneId.systemDefault())),
+                auction.schedule.endsAt.shortDate(),
             )
         },
         Stat(
@@ -124,5 +123,13 @@ private fun StatCell(stat: Stat, modifier: Modifier = Modifier) {
         if (stat.caption != null) {
             Text(stat.caption, style = typography.labelSmall, color = stat.color ?: colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun AuctionStatsPreview() {
+    TheBlockAppTheme {
+        AuctionStats(auction = PreviewDetail.live.auction, standing = BuyerStanding.Outbid, now = PreviewDetail.now)
     }
 }

@@ -1,5 +1,6 @@
 package com.openlane.theblock.app.profile.presentation
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,6 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -61,14 +63,15 @@ import com.openlane.theblock.app.profile.domain.ThemeMode
 import com.openlane.theblock.core.domain.BuyerId
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.domain.VehicleId
+import com.openlane.theblock.core.presentation.LocalSnackbarHostState
 import com.openlane.theblock.core.presentation.SegmentedTab
 import com.openlane.theblock.core.presentation.SegmentedTabs
 import com.openlane.theblock.core.presentation.TopBar
 import com.openlane.theblock.core.presentation.format
+import com.openlane.theblock.core.presentation.shortDate
+import com.openlane.theblock.core.presentation.vehicleTitle
 import com.openlane.theblock.ui.theme.LocalExtendedColors
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun ProfileScreen(
@@ -81,7 +84,17 @@ fun ProfileScreen(
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val purchases by viewModel.purchases.collectAsStateWithLifecycle()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val message by viewModel.message.collectAsStateWithLifecycle()
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
+    val snackbarHostState = LocalSnackbarHostState.current
+    val messageText = message?.let { stringResource(it.text) }
+
+    LaunchedEffect(message) {
+        if (messageText != null) {
+            viewModel.onMessageShown()
+            snackbarHostState.showSnackbar(messageText)
+        }
+    }
 
     ProfileContent(
         buyer = buyer,
@@ -224,7 +237,7 @@ private fun PurchaseRow(purchase: Purchase, onClick: () -> Unit, modifier: Modif
     val meta = stringResource(
         if (purchase.boughtNow) R.string.purchase_meta_buy_now else R.string.purchase_meta_won,
         purchase.price.format(),
-        PurchaseDateFormat.format(purchase.at),
+        purchase.at.shortDate(),
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -245,7 +258,7 @@ private fun PurchaseRow(purchase: Purchase, onClick: () -> Unit, modifier: Modif
         )
         Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
             Text(
-                text = "${vehicle.year.value} ${vehicle.make} ${vehicle.model}",
+                text = vehicleTitle(vehicle),
                 style = typography.titleSmall,
                 color = colorScheme.secondary,
                 maxLines = 1,
@@ -274,8 +287,6 @@ private fun SettingsCard(themeMode: ThemeMode, onThemeSelect: (ThemeMode) -> Uni
 }
 
 private const val MaxPurchases = 3
-
-private val PurchaseDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d").withZone(ZoneId.systemDefault())
 
 @Composable
 private fun BuyerCard(buyer: Buyer, modifier: Modifier = Modifier) {
@@ -351,3 +362,10 @@ private fun ProfileContentPreview() {
         )
     }
 }
+
+@get:StringRes
+private val ProfileMessage.text: Int
+    get() = when (this) {
+        ProfileMessage.ThemeNotSaved -> R.string.profile_theme_not_saved
+        ProfileMessage.SignOutFailed -> R.string.profile_sign_out_failed
+    }

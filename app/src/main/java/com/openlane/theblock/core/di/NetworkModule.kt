@@ -7,6 +7,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.respondError
@@ -38,9 +39,11 @@ object NetworkModule {
                 else -> respondError(HttpStatusCode.NotFound)
             }
         }
-        return HttpClient(engine) {
-            expectSuccess = true
-            install(ContentNegotiation) { json(json) }
-        }
+        return createClient(engine, json)
+    }
+
+    fun createClient(engine: HttpClientEngine, json: Json): HttpClient = HttpClient(engine) {
+        expectSuccess = true
+        install(ContentNegotiation) { json(json) }
     }
 }

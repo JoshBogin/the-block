@@ -12,8 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.openlane.theblock.R
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 data class SegmentedTab<T>(val value: T, val label: String, val count: Int? = null)
 
@@ -49,5 +53,17 @@ fun <T> SegmentedTabs(
                 }
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SegmentedTabsPreview() {
+    TheBlockAppTheme {
+        SegmentedTabs(
+            tabs = listOf(SegmentedTab(0, stringResource(R.string.nav_find), 12), SegmentedTab(1, stringResource(R.string.nav_track), 3)),
+            selected = 0,
+            onSelect = {},
+        )
     }
 }

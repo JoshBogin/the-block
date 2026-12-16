@@ -27,8 +27,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.core.domain.BuyerId
 import com.openlane.theblock.core.domain.auction.Auction
 import com.openlane.theblock.core.domain.auction.AuctionResult
@@ -37,6 +39,7 @@ import com.openlane.theblock.core.presentation.BuyerStanding
 import com.openlane.theblock.core.presentation.compact
 import com.openlane.theblock.core.presentation.format
 import com.openlane.theblock.ui.theme.LocalExtendedColors
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Duration
 import java.time.Instant
 
@@ -102,6 +105,7 @@ fun StandingBanner(
                 container = colorScheme.primaryContainer,
                 content = colorScheme.onPrimaryContainer,
                 modifier = modifier,
+                announce = false,
             )
         }
     }
@@ -116,6 +120,7 @@ private fun Banner(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     painter: Int? = null,
+    announce: Boolean = true,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -124,7 +129,7 @@ private fun Banner(
             .fillMaxWidth()
             .background(container, RoundedCornerShape(14.dp))
             .padding(horizontal = 16.dp, vertical = 14.dp)
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            .semantics(mergeDescendants = true) { if (announce) liveRegion = LiveRegionMode.Polite },
     ) {
         when {
             icon != null -> Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
@@ -134,5 +139,18 @@ private fun Banner(
             Text(title, style = typography.titleSmall, color = content)
             Text(body, style = typography.bodyMedium, color = content)
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun StandingBannerPreview() {
+    TheBlockAppTheme {
+        StandingBanner(
+            auction = PreviewDetail.live.auction,
+            standing = BuyerStanding.Outbid,
+            buyerId = PreviewDetail.buyer,
+            now = PreviewDetail.now,
+        )
     }
 }

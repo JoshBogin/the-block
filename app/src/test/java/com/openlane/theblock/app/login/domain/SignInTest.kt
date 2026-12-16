@@ -18,7 +18,7 @@ class SignInTest {
 
         val result = signIn(Credentials("  Josh ", "anything"))
 
-        assertEquals(SignInResult.Success(expected), result)
+        assertEquals(expected, result)
         assertEquals(expected, session.current())
     }
 
@@ -26,7 +26,7 @@ class SignInTest {
     fun `AUTH-02 any password signs in as the demo buyer`() = runTest {
         val result = signIn(Credentials("buyer", "wrong"))
 
-        assertEquals(SignInResult.Success(Buyer(MockAccount.buyerId, "buyer")), result)
+        assertEquals(Buyer(MockAccount.buyerId, "buyer"), result)
     }
 
     @Test

@@ -18,8 +18,8 @@ class AppViewModel @Inject constructor(
     observeThemeMode: ObserveThemeMode,
 ) : ViewModel() {
 
-    val themeMode: StateFlow<ThemeMode> = observeThemeMode()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.System)
+    val themeMode: StateFlow<ThemeMode?> = observeThemeMode()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val authState: StateFlow<AppAuthState> = observeCurrentBuyer()
         .map { buyer -> if (buyer == null) AppAuthState.NotAuthenticated else AppAuthState.Authenticated }

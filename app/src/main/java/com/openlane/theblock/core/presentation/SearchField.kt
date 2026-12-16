@@ -14,9 +14,13 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.openlane.theblock.R
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 @Composable
 fun SearchField(
@@ -41,4 +45,16 @@ fun SearchField(
             .fillMaxWidth()
             .semantics { contentDescription = label },
     )
+}
+
+@PreviewLightDark
+@Composable
+private fun SearchFieldPreview() {
+    TheBlockAppTheme {
+        SearchField(
+            state = TextFieldState(),
+            label = stringResource(R.string.find_search_label),
+            hint = stringResource(R.string.find_search_hint),
+        )
+    }
 }

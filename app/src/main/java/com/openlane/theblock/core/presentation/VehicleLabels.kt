@@ -1,12 +1,16 @@
-package com.openlane.theblock.app.find.presentation
+package com.openlane.theblock.core.presentation
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.res.stringResource
 import com.openlane.theblock.R
 import com.openlane.theblock.app.find.domain.BodyStyle
 import com.openlane.theblock.app.find.domain.Drivetrain
 import com.openlane.theblock.app.find.domain.FuelType
 import com.openlane.theblock.app.find.domain.TitleStatus
 import com.openlane.theblock.app.find.domain.Transmission
+import com.openlane.theblock.app.find.domain.Vehicle
 
 @get:StringRes
 val BodyStyle.label: Int
@@ -57,3 +61,7 @@ val TitleStatus.label: Int
         TitleStatus.Salvage -> R.string.title_salvage
         TitleStatus.Other -> R.string.other
     }
+
+@Composable
+@ReadOnlyComposable
+fun vehicleTitle(vehicle: Vehicle): String = stringResource(R.string.vehicle_title, vehicle.year.value, vehicle.make, vehicle.model)

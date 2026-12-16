@@ -25,6 +25,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -38,12 +39,16 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.app.find.domain.PhotoUrl
-import com.openlane.theblock.app.find.presentation.components.WatchButton
+import com.openlane.theblock.core.presentation.WatchButton
+import com.openlane.theblock.core.presentation.vehicleTitle
 import com.openlane.theblock.ui.theme.PillNavy
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import kotlinx.coroutines.launch
 
 @Composable
@@ -91,6 +96,7 @@ fun PhotoHeader(
                 onClick = onBack,
                 colors = IconButtonDefaults.iconButtonColors(containerColor = colorScheme.surface.copy(alpha = 0.94f)),
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .size(44.dp)
                     .shadow(4.dp, CircleShape),
             ) {
@@ -124,7 +130,7 @@ fun PhotoHeader(
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(width = 24.dp, height = 48.dp)
                             .clip(CircleShape)
                             .clickable { scope.launch { pagerState.animateScrollToPage(index) } }
                             .semantics { contentDescription = description },
@@ -154,3 +160,18 @@ fun PhotoHeader(
 
 val PhotoHeaderHeight = 272.dp
 private val TopScrimHeight = 120.dp
+
+@PreviewLightDark
+@Composable
+private fun PhotoHeaderPreview() {
+    TheBlockAppTheme {
+        PhotoHeader(
+            title = vehicleTitle(PreviewDetail.live.vehicle),
+            photos = PreviewDetail.live.vehicle.photos,
+            isSold = false,
+            isWatched = true,
+            onBack = {},
+            onWatchToggle = {},
+        )
+    }
+}

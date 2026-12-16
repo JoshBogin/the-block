@@ -39,10 +39,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.app.find.domain.Vehicle
-import com.openlane.theblock.app.find.presentation.label
+import com.openlane.theblock.core.presentation.label
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 private enum class GradeBand(val min: Double, @StringRes val label: Int, val color: Color) {
     Excellent(4.5, R.string.grade_excellent, Color(0xFF1E8E4A)),
@@ -168,5 +171,13 @@ private fun GradeScale(grade: Double, color: Color) {
                 Text(stringResource(it.label), style = typography.labelSmall, color = colorScheme.onSurfaceVariant)
             }
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ConditionCardPreview() {
+    TheBlockAppTheme {
+        ConditionCard(vehicle = PreviewDetail.live.vehicle)
     }
 }

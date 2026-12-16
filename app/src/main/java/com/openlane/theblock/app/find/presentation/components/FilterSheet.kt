@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.openlane.theblock.R
 import com.openlane.theblock.app.find.domain.FilterOptions
@@ -38,8 +39,10 @@ import com.openlane.theblock.app.find.domain.MakeModel
 import com.openlane.theblock.app.find.domain.VehicleQuery
 import com.openlane.theblock.app.find.presentation.FilterActions
 import com.openlane.theblock.app.find.presentation.FilterGroup
-import com.openlane.theblock.app.find.presentation.label
 import com.openlane.theblock.app.find.presentation.title
+import com.openlane.theblock.core.presentation.PreviewVehicles
+import com.openlane.theblock.core.presentation.label
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,12 +53,14 @@ fun FilterSheet(
     resultCount: Int?,
     actions: FilterActions,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val searchState = rememberTextFieldState()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = colorScheme.surface,
+        modifier = modifier,
     ) {
         Column {
             Row(
@@ -177,5 +182,20 @@ private fun BodyTypeList(
                 onToggle = { actions.onBodyStyleToggle(option.value) },
             )
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun FilterSheetPreview() {
+    TheBlockAppTheme {
+        FilterSheet(
+            group = FilterGroup.BodyType,
+            query = VehicleQuery(),
+            options = FilterOptions.from(PreviewVehicles.all, VehicleQuery()),
+            resultCount = 2,
+            actions = PreviewFilterActions,
+            onDismiss = {},
+        )
     }
 }

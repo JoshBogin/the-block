@@ -10,10 +10,15 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.openlane.theblock.R
+import com.openlane.theblock.app.detail.presentation.PreviewDetail
 import com.openlane.theblock.core.domain.Money
 import com.openlane.theblock.core.presentation.format
+import com.openlane.theblock.core.presentation.vehicleTitle
+import com.openlane.theblock.ui.theme.TheBlockAppTheme
 
 @Composable
 fun BuyNowDialog(
@@ -21,9 +26,11 @@ fun BuyNowDialog(
     price: Money,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = modifier,
         icon = { Icon(Icons.Outlined.ShoppingCart, contentDescription = null) },
         title = { Text(stringResource(R.string.buy_now_confirm_title, price.format())) },
         text = { Text(stringResource(R.string.buy_now_confirm_body, title)) },
@@ -44,4 +51,12 @@ fun BuyNowDialog(
         titleContentColor = colorScheme.secondary,
         textContentColor = colorScheme.onSurfaceVariant,
     )
+}
+
+@PreviewLightDark
+@Composable
+private fun BuyNowDialogPreview() {
+    TheBlockAppTheme {
+        BuyNowDialog(title = vehicleTitle(PreviewDetail.live.vehicle), price = Money(51_500), onConfirm = {}, onDismiss = {})
+    }
 }

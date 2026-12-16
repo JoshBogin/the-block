@@ -1,4 +1,4 @@
-package com.openlane.theblock.app.find.presentation.components
+package com.openlane.theblock.core.presentation
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,18 +41,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.openlane.theblock.R
 import com.openlane.theblock.app.find.domain.VehicleSummary
-import com.openlane.theblock.app.find.presentation.label
 import com.openlane.theblock.core.domain.auction.AuctionStatus
-import com.openlane.theblock.core.presentation.compact
-import com.openlane.theblock.core.presentation.format
-import com.openlane.theblock.core.presentation.formatKm
-import com.openlane.theblock.core.presentation.pillColor
-import com.openlane.theblock.core.presentation.rememberRecentlyExtended
-import com.openlane.theblock.core.presentation.timeUrgency
+import com.openlane.theblock.ui.theme.CardTitleStyle
 import com.openlane.theblock.ui.theme.LocalExtendedColors
 import com.openlane.theblock.ui.theme.PillNavy
 import com.openlane.theblock.ui.theme.PillRed
@@ -138,7 +132,7 @@ private fun CardDetails(summary: VehicleSummary, modifier: Modifier = Modifier) 
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.weight(1f)) {
             Text(
-                text = "${vehicle.year.value} ${vehicle.make} ${vehicle.model}",
+                text = vehicleTitle(vehicle),
                 style = typography.titleMedium,
                 color = colorScheme.secondary,
             )
@@ -150,7 +144,7 @@ private fun CardDetails(summary: VehicleSummary, modifier: Modifier = Modifier) 
                     }
                     withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(formatKm(vehicle.odometer.km)) }
                 },
-                style = typography.bodyLarge.copy(fontSize = 15.sp),
+                style = CardTitleStyle,
                 color = colorScheme.onSurface,
             )
             Row(
@@ -225,8 +219,15 @@ private fun Pill(
             .background(container, RoundedCornerShape(13.dp))
             .padding(horizontal = 10.dp),
     ) {
-        if (icon != null) Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
-        Text(text = text, style = typography.labelSmall, color = Color.White)
+        if (icon != null) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = LocalExtendedColors.current.onPill,
+                modifier = Modifier.size(14.dp),
+            )
+        }
+        Text(text = text, style = typography.labelSmall, color = LocalExtendedColors.current.onPill)
     }
 }
 
@@ -243,6 +244,7 @@ fun WatchButton(
         onClick = onClick,
         colors = IconButtonDefaults.iconButtonColors(containerColor = container),
         modifier = modifier
+            .minimumInteractiveComponentSize()
             .size(44.dp)
             .shadow(4.dp, CircleShape)
             .semantics { contentDescription = description },

@@ -39,14 +39,14 @@ import com.openlane.theblock.core.presentation.BuyerStanding
 import com.openlane.theblock.core.presentation.compact
 import com.openlane.theblock.core.presentation.format
 import com.openlane.theblock.core.presentation.rememberRecentlyExtended
+import com.openlane.theblock.core.presentation.shortDate
 import com.openlane.theblock.core.presentation.textColor
 import com.openlane.theblock.core.presentation.timeUrgency
+import com.openlane.theblock.core.presentation.vehicleTitle
 import com.openlane.theblock.ui.theme.LocalExtendedColors
 import com.openlane.theblock.ui.theme.TheBlockAppTheme
 import java.time.Duration
 import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun BidCard(
@@ -79,7 +79,7 @@ fun BidCard(
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${vehicle.year.value} ${vehicle.make} ${vehicle.model}",
+                    text = vehicleTitle(vehicle),
                     style = typography.titleSmall,
                     color = colorScheme.secondary,
                     maxLines = 1,
@@ -171,7 +171,7 @@ private fun TimeLabel(item: BidItem, now: Instant) {
             if (extended) stringResource(R.string.time_left_extended, left) else left
         }
         is AuctionStatus.Ended -> {
-            val date = DateFormat.format(item.endedAt)
+            val date = item.endedAt.shortDate()
             stringResource(if (item.isPurchased) R.string.bids_bought_on else R.string.bids_ended_on, date)
         }
     }
@@ -185,8 +185,6 @@ private fun TimeLabel(item: BidItem, now: Instant) {
         Text(text, style = typography.bodySmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
-
-private val DateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d").withZone(ZoneId.systemDefault())
 
 @PreviewLightDark
 @Composable
